@@ -1,63 +1,59 @@
 use CapaOro;
 go
 
--- CREACION DE LA CAPA ORO --
+-- CREACION DE LA CAPA ORO 
 -- Se eliminan las tablas previamente creadas
 
-if object_id(N'dbo.tx', 'U') is not null drop table dbo.tx;
-if object_id(N'dbo.entidad', 'U') is not null drop table dbo.entidad;
-if object_id(N'dbo.clase', 'U') is not null drop table dbo.clase;
-if object_id(N'dbo.estado', 'U') is not null drop table dbo.estado;
-if object_id(N'dbo.motivo', 'U') is not null drop table dbo.motivo;
-if object_id(N'dbo.trm', 'U') is not null drop table dbo.trm;
+if object_id(N'dbo.fact_tx', 'U') is not null drop table dbo.fact_tx;
+if object_id(N'dbo.dim_entidad', 'U') is not null drop table dbo.dim_entidad;
+if object_id(N'dbo.dim_clase', 'U') is not null drop table dbo.dim_clase;
+if object_id(N'dbo.dim_estado', 'U') is not null drop table dbo.dim_estado;
+if object_id(N'dbo.dim_motivo', 'U') is not null drop table dbo.dim_motivo;
+if object_id(N'dbo.dim_trm', 'U') is not null drop table dbo.dim_trm;
 if object_id(N'dbo.tx_2025', 'U') is not null drop table dbo.tx_2025;
 
--- Se crean las tablas
-create table dbo.tx (
-	tx_id				int identity(1,1) not null primary key,
-	fecha 				datetime,
-	entidad_origen_id 	int,
-	clase_id 			int,
-	estado_id 			int,
-	motivo_id 			int,
-	valor 				bigint,
-);
-go
+-------------------------------
+-- Creación de las tablas dim
+-------------------------------
 
-create table dbo.entidad (
+create table dbo.dim_entidad (
 	entidad_id int not null primary key,
 	entidad varchar(10),
 );
 go
 
-create table dbo.clase (
+create table dbo.dim_clase (
 	clase_id int not null primary key,
 	clase varchar(10),
 );
 go
 
-create table dbo.estado (
+create table dbo.dim_estado (
 	estado_id int not null primary key,
 	estado varchar(10),
 );
 go
 
-create table dbo.motivo (
+create table dbo.dim_motivo (
 	motivo_id int not null primary key,
 	motivo varchar(100),
 );
 go
 
-create table dbo.trm (
+create table dbo.dim_trm (
 	trm_id int identity(1,1) not null primary key,
 	valor bigint,
-	fecha datetime,
+	fecha date,
 );
 go
 
+-------------------------------
+-- Creación de la tabla hechos
+-------------------------------
+
 create table dbo.tx_2025 (
 	tx_id				int identity(1,1) not null primary key,
-	Fecha				datetime,
+	Fecha				date,
 	Id_entidad_origen	int,
 	Entidad_origen		varchar(10),
 	Id_entidad_destino	int,
@@ -69,5 +65,16 @@ create table dbo.tx_2025 (
 	Id_motivo_rechazo	int,
 	Motivo_rechazo		varchar(100),
 	Valor_COP			bigint,
+);
+
+go
+create table dbo.fact_tx (
+	tx_id				int identity(1,1) not null primary key,
+	fecha 				date,
+	entidad_origen_id 	int,
+	clase_id 			int,
+	estado_id 			int,
+	motivo_id 			int,
+	valor 				bigint,
 );
 go

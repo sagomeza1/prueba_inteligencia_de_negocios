@@ -46,6 +46,6 @@ go
 create table dbo.trm (
 	trm_id int identity(1,1) not null primary key,
 	valor bigint,
-	fecha datetime,
+	fecha date,
 );
 go
