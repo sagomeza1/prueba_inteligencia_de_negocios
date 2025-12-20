@@ -1,7 +1,7 @@
 use CapaBronze;
 go
 
--- CREACIÓN DE LA CAPA BRONZE --
+-- CREACIï¿½N DE LA CAPA BRONZE --
 -- Se eliminan las tablas previamente creadas
 
 if object_id(N'dbo.tx', 'U') is not null drop table dbo.tx;
@@ -14,26 +14,38 @@ if object_id(N'dbo.trm', 'U') is not null drop table dbo.trm;
 -- Se crean las tablas
 create table dbo.tx (
 	tx_id	int identity(1,1) not null primary key,
-	trx		int not null,
+	trx		bigint not null,
 	valor	bigint not null
 );
+go
 
 create table dbo.entidad (
 	entidad_id int not null primary key,
-	entidad varchar,
+	entidad varchar(10),
 );
+go
 
 create table dbo.clase (
 	clase_id int not null primary key,
-	clase varchar,
+	clase varchar(10),
 );
+go
 
 create table dbo.estado (
 	estado_id int not null primary key,
-	estado varchar,
+	estado varchar(10),
 );
+go
 
 create table dbo.motivo (
 	motivo_id int not null primary key,
-	motivo varchar,
+	motivo varchar(100),
 );
+go
+
+create table dbo.trm (
+	trm_id int identity(1,1) not null primary key,
+	valor varchar(20),
+	fecha varchar(30) ,
+);
+go
