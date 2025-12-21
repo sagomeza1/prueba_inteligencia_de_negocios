@@ -51,6 +51,38 @@ go
 -- Creación de la tabla hechos
 -------------------------------
 
+create table dbo.fact_tx (
+	tx_id				int identity(1,1) not null primary key,
+	fecha 				date,
+	entidad_origen_id 	int,
+	entidad_destino_id 	int,
+	clase_id 			int,
+	estado_id 			int,
+	motivo_id 			int,
+	valor 				bigint,
+	valor_trm			bigint,
+	constraint fk_tx_origen
+		foreign key (entidad_origen_id)
+		references dbo.dim_entidad (entidad_id),
+	constraint fk_tx_destino
+		foreign key (entidad_destino_id)
+		references dbo.dim_entidad (entidad_id),
+	constraint fk_tx_clase
+		foreign key (clase_id)
+		references dbo.dim_clase (clase_id),
+	constraint fk_tx_estado
+		foreign key (estado_id)
+		references dbo.dim_estado (estado_id),
+	constraint fk_tx_motivo
+		foreign key (motivo_id)
+		references dbo.dim_motivo (motivo_id),
+);
+go
+
+-------------------------------
+-- Creación Tabla Adicional
+-------------------------------
+
 create table dbo.tx_2025 (
 	tx_id				int identity(1,1) not null primary key,
 	Fecha				date,
@@ -65,16 +97,5 @@ create table dbo.tx_2025 (
 	Id_motivo_rechazo	int,
 	Motivo_rechazo		varchar(100),
 	Valor_COP			bigint,
-);
-
-go
-create table dbo.fact_tx (
-	tx_id				int identity(1,1) not null primary key,
-	fecha 				date,
-	entidad_origen_id 	int,
-	clase_id 			int,
-	estado_id 			int,
-	motivo_id 			int,
-	valor 				bigint,
 );
 go
