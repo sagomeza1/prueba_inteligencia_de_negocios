@@ -114,8 +114,12 @@ go
 create table dbo.trxs_acumuladas (
 	tr_ac_id int identity(1,1) not null primary key,
 	fecha_id int,
+	entidad_origen_id int,
 	nro_trxs int,
 	constraint fk_trx_acu_fecha
 		foreign key (fecha_id)
 		references dbo.dim_fecha (fecha_id),
+	constraint fk_trx_acu_entidad
+		foreign key (entidad_origen_id)
+		references dbo.dim_entidad (entidad_id),
 )
